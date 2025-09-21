@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Search App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title">Weather Search App</h1>
+            <p class="header__subtitle">Get current weather conditions for any city worldwide</p>
+        </header>
+
+        <main class="main">
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-input-group">
+                        <input 
+                            type="text" 
+                            id="cityInput" 
+                            class="form-control search-input" 
+                            placeholder="Enter city name..."
+                            autocomplete="off"
+                        >
+                        <button id="searchBtn" class="btn btn--primary search-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="searchHistory" class="search-history hidden">
+                        <div class="search-history__header">Recent searches</div>
+                        <div id="historyList" class="search-history__list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="weather-section">
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">Fetching weather data...</p>
+                </div>
+
+                <div id="errorMessage" class="error-message hidden">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <p id="errorText">Something went wrong. Please try again.</p>
+                </div>
+
+                <div id="weatherDisplay" class="weather-display hidden">
+                    <div class="weather-main">
+                        <div class="weather-location">
+                            <h2 id="cityName" class="weather-location__city">London</h2>
+                            <p id="countryName" class="weather-location__country">United Kingdom</p>
+                        </div>
+                        
+                        <div class="weather-current">
+                            <div class="weather-current__temp">
+                                <span id="temperature" class="temperature">22</span>
+                                <span class="temperature-unit">°C</span>
+                            </div>
+                            <div class="weather-current__desc">
+                                <div id="weatherIcon" class="weather-icon">☀️</div>
+                                <p id="weatherDescription" class="weather-description">Clear sky</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="weather-details__grid">
+                            <div class="weather-detail-item">
+                                <div class="weather-detail-item__label">Feels like</div>
+                                <div id="feelsLike" class="weather-detail-item__value">24°C</div>
+                            </div>
+                            <div class="weather-detail-item">
+                                <div class="weather-detail-item__label">Humidity</div>
+                                <div id="humidity" class="weather-detail-item__value">65%</div>
+                            </div>
+                            <div class="weather-detail-item">
+                                <div class="weather-detail-item__label">Wind Speed</div>
+                                <div id="windSpeed" class="weather-detail-item__value">12 km/h</div>
+                            </div>
+                            <div class="weather-detail-item">
+                                <div class="weather-detail-item__label">Pressure</div>
+                                <div id="pressure" class="weather-detail-item__value">1013 hPa</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
